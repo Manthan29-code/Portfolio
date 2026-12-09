@@ -160,7 +160,7 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe elements for animation
 document.addEventListener('DOMContentLoaded', () => {
-    const animateElements = document.querySelectorAll('.project-card, .timeline-item, .highlight-item');
+    const animateElements = document.querySelectorAll('.project-card, .timeline-item');
     
     animateElements.forEach(el => {
         el.style.opacity = '0';
@@ -186,14 +186,7 @@ function typeWriter(element, text, speed = 100) {
     type();
 }
 
-// Initialize typing effect on home page
-document.addEventListener('DOMContentLoaded', () => {
-    const heroTitle = document.querySelector('.hero-text h1');
-    if (heroTitle && window.location.pathname.endsWith('index.html') || window.location.pathname === '/') {
-        const originalText = heroTitle.textContent;
-        typeWriter(heroTitle, originalText, 80);
-    }
-});
+// Hero title animation is handled by GSAP in animations.js to preserve gradient highlight markup
 
 // Add dark mode toggle (optional feature)
 function toggleDarkMode() {

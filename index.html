@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manthan Movaliya - Full Stack Developer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/enhanced.css">
 </head>
 <body>
+    <div class="scroll-progress"></div>
     <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-container">
@@ -31,16 +33,23 @@
 
     <!-- Hero Section -->
     <section class="hero">
+        <canvas id="hero-canvas"></canvas>
         <div class="hero-container">
             <div class="hero-content">
                 <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Available for Full-Stack &amp; AI Roles</span>
+                    </div>
                     <h1>Hi, I'm <span class="highlight">Manthan Movaliya</span></h1>
                     <h2>Full Stack Developer | Building AI-Powered Applications</h2>
                     <p>Passionate about creating scalable web applications and intelligent AI pipelines using modern full-stack technologies and Generative AI.</p>
-                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
-                        <a href="projects.html" class="btn-primary">View Projects</a>
-                        <a href="assets/MANTHAN_resume.pdf" class="btn-secondary" target="_blank" rel="noopener noreferrer" style="color: var(--white); border-color: var(--white);">
-                            <i class="fas fa-file-pdf"></i> Resume
+                    <div class="hero-actions">
+                        <a href="projects.html" class="btn-primary">
+                            <i data-lucide="sparkles"></i> View Projects
+                        </a>
+                        <a href="assets/MANTHAN_resume.pdf" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="file-text"></i> Resume
                         </a>
                     </div>
                 </div>
@@ -115,6 +124,105 @@
         </div>
     </section>
 
+    <!-- 21st.dev-Inspired Engineering Bento Grid -->
+    <section class="bento-section" id="highlights">
+        <div class="container">
+            <div class="bento-header">
+                <div class="section-tag">
+                    <i data-lucide="layers"></i> Engineering Highlights
+                </div>
+                <h2>Crafted for <span class="highlight">Performance &amp; Scale</span></h2>
+                <p>Combining full-stack engineering with multi-agent AI workflows, clean UI architecture, and production-ready cloud tooling.</p>
+            </div>
+
+            <div class="bento-grid">
+                <!-- 1. AI & LLM Pipelines (2x2) -->
+                <div class="bento-card bento-span-2x2">
+                    <div class="bento-visual">
+                        <div class="bento-ai-glyph" id="bento-ai-glyph">AI</div>
+                    </div>
+                    <div class="bento-meta">
+                        <h3><i data-lucide="cpu"></i> GenAI &amp; Agentic Workflows</h3>
+                        <p>Building multi-agent pipelines, RAG systems, and tool-calling backends with LangChain, LangGraph, and FastAPI.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Responsive Layouts (2x1) -->
+                <div class="bento-card bento-span-2x1">
+                    <div class="bento-visual">
+                        <div class="bento-layout-grid" id="bento-layout-grid">
+                            <div class="bento-layout-cell"></div>
+                            <div class="bento-layout-cell"></div>
+                            <div class="bento-layout-cell"></div>
+                        </div>
+                    </div>
+                    <div class="bento-meta">
+                        <h3><i data-lucide="layout-grid"></i> Adaptive UI Systems</h3>
+                        <p>Clean, responsive interfaces built with modern CSS &amp; React.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Cloud & Open Source (2x2) -->
+                <div class="bento-card bento-span-2x2">
+                    <div class="bento-visual">
+                        <div class="bento-pulse-wrap">
+                            <div class="bento-pulse-ring"></div>
+                            <div class="bento-pulse-ring"></div>
+                            <div class="bento-pulse-ring"></div>
+                            <i data-lucide="globe" style="width: 48px; height: 48px; color: var(--emerald); z-index: 2;"></i>
+                        </div>
+                    </div>
+                    <div class="bento-meta">
+                        <h3><i data-lucide="git-branch"></i> Open Source &amp; Cloud</h3>
+                        <p>Top 4% contributor in GSSoC 2026, Postman API Student Expert, and containerized deployments with Docker.</p>
+                    </div>
+                </div>
+
+                <!-- 4. API & Speed (2x1) -->
+                <div class="bento-card bento-span-2x1">
+                    <div class="bento-visual">
+                        <div class="bento-speed-metric">
+                            <div class="bento-speed-value">&lt; 100ms</div>
+                            <div class="bento-speed-bar">
+                                <div class="bento-speed-fill" id="bento-speed-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bento-meta">
+                        <h3><i data-lucide="zap"></i> Fast APIs</h3>
+                        <p>Optimized Node.js, Express, and FastAPI endpoints.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Security & Clean Code (3x1) -->
+                <div class="bento-card bento-span-3x1">
+                    <div class="bento-visual">
+                        <div class="bento-shields">
+                            <div class="bento-shield-box"><i data-lucide="shield-check"></i></div>
+                            <div class="bento-shield-box"><i data-lucide="lock"></i></div>
+                            <div class="bento-shield-box"><i data-lucide="check-circle-2"></i></div>
+                        </div>
+                    </div>
+                    <div class="bento-meta">
+                        <h3><i data-lucide="shield"></i> Production-Grade Foundations</h3>
+                        <p>Structured database design, RESTful validation, authentication flows, and maintainable architecture.</p>
+                    </div>
+                </div>
+
+                <!-- 6. Mobile & Cross-Device (3x1) -->
+                <div class="bento-card bento-span-3x1">
+                    <div class="bento-visual">
+                        <i data-lucide="smartphone" style="width: 46px; height: 46px; color: var(--cyan);"></i>
+                    </div>
+                    <div class="bento-meta">
+                        <h3><i data-lucide="monitor-smartphone"></i> Cross-Device Polish</h3>
+                        <p>Fluid typography, hardware-accelerated animations, and smooth scrolling across desktop and mobile.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Skills Section (Slideable, categorized from Resume, no horizontal scrollbar) -->
     <section class="skills" id="skills">
         <div class="container">
@@ -134,8 +242,13 @@
         </div>
     </footer>
 
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="js/skillData.js"></script>
     <script src="js/skillsLoader.js"></script>
     <script src="js/script.js" defer></script>
+    <script src="js/animations.js" defer></script>
 </body>
 </html>
