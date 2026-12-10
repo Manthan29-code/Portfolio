@@ -33,28 +33,22 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <canvas id="hero-canvas"></canvas>
         <div class="hero-container">
             <div class="hero-content">
                 <div class="hero-text">
-                    <div class="hero-badge">
-                        <span class="pulse-dot"></span>
-                        <span>Available for Full-Stack &amp; AI Roles</span>
-                    </div>
-                    <h1>Hi, I'm <span class="highlight">Manthan Movaliya</span></h1>
-                    <h2>Full Stack Developer | Building AI-Powered Applications</h2>
-                    <p>Passionate about creating scalable web applications and intelligent AI pipelines using modern full-stack technologies and Generative AI.</p>
+                    <p class="hero-eyebrow">Full-Stack &amp; GenAI Developer</p>
+                    <h1>Manthan <span class="highlight">Movaliya</span></h1>
+                    <h2>Building web applications and LLM workflows</h2>
+                    <p>Developing scalable frontend interfaces, backend APIs, and multi-agent LangGraph pipelines with React, FastAPI, Node.js, and Docker.</p>
                     <div class="hero-actions">
-                        <a href="projects.html" class="btn-primary">
-                            <i data-lucide="sparkles"></i> View Projects
-                        </a>
+                        <a href="projects.html" class="btn-primary">View Projects</a>
                         <a href="assets/MANTHAN_resume.pdf" class="btn-secondary" target="_blank" rel="noopener noreferrer">
-                            <i data-lucide="file-text"></i> Resume
+                            <i data-lucide="file-text" width="16" height="16"></i> Resume
                         </a>
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="assets/download.png" alt="Manthan Movaliya" class="profile-img">
+                    <img src="assets/download.png" alt="Manthan Movaliya" class="profile-img" width="360" height="360" fetchpriority="high">
                 </div>
             </div>
         </div>
@@ -65,17 +59,15 @@
         <div class="container">
             <div class="about-summary-content">
                 <div class="about-summary-image">
-                    <img src="assets/Person.webp" alt="Manthan Movaliya" class="about-summary-img">
+                    <img src="assets/Person.webp" alt="Manthan Movaliya" class="about-summary-img" width="360" height="420" loading="lazy">
                     <div class="experience-badge">
                         <i class="fas fa-brain"></i>
                         <span>AI & Full Stack</span>
                     </div>
                 </div>
                 <div class="about-summary-text">
-                    <div class="section-tag">
-                        <i class="fas fa-user-tie"></i> About Me
-                    </div>
-                    <h2>Building Scalable & <span class="highlight">AI-Powered</span> Solutions</h2>
+                    <div class="section-tag">About</div>
+                    <h2>Engineering <span class="highlight">Full-Stack &amp; GenAI</span> Systems</h2>
                     <p class="about-bio">
                         Full-Stack Developer experienced in building AI-powered web applications using modern technologies across frontend and backend development. Skilled in developing scalable, user-focused solutions with strong foundations in problem-solving, databases, and API design. Passionate about exploring emerging domains and continuously learning to build impactful solutions.
                     </p>
@@ -124,105 +116,6 @@
         </div>
     </section>
 
-    <!-- 21st.dev-Inspired Engineering Bento Grid -->
-    <section class="bento-section" id="highlights">
-        <div class="container">
-            <div class="bento-header">
-                <div class="section-tag">
-                    <i data-lucide="layers"></i> Engineering Highlights
-                </div>
-                <h2>Crafted for <span class="highlight">Performance &amp; Scale</span></h2>
-                <p>Combining full-stack engineering with multi-agent AI workflows, clean UI architecture, and production-ready cloud tooling.</p>
-            </div>
-
-            <div class="bento-grid">
-                <!-- 1. AI & LLM Pipelines (2x2) -->
-                <div class="bento-card bento-span-2x2">
-                    <div class="bento-visual">
-                        <div class="bento-ai-glyph" id="bento-ai-glyph">AI</div>
-                    </div>
-                    <div class="bento-meta">
-                        <h3><i data-lucide="cpu"></i> GenAI &amp; Agentic Workflows</h3>
-                        <p>Building multi-agent pipelines, RAG systems, and tool-calling backends with LangChain, LangGraph, and FastAPI.</p>
-                    </div>
-                </div>
-
-                <!-- 2. Responsive Layouts (2x1) -->
-                <div class="bento-card bento-span-2x1">
-                    <div class="bento-visual">
-                        <div class="bento-layout-grid" id="bento-layout-grid">
-                            <div class="bento-layout-cell"></div>
-                            <div class="bento-layout-cell"></div>
-                            <div class="bento-layout-cell"></div>
-                        </div>
-                    </div>
-                    <div class="bento-meta">
-                        <h3><i data-lucide="layout-grid"></i> Adaptive UI Systems</h3>
-                        <p>Clean, responsive interfaces built with modern CSS &amp; React.</p>
-                    </div>
-                </div>
-
-                <!-- 3. Cloud & Open Source (2x2) -->
-                <div class="bento-card bento-span-2x2">
-                    <div class="bento-visual">
-                        <div class="bento-pulse-wrap">
-                            <div class="bento-pulse-ring"></div>
-                            <div class="bento-pulse-ring"></div>
-                            <div class="bento-pulse-ring"></div>
-                            <i data-lucide="globe" style="width: 48px; height: 48px; color: var(--emerald); z-index: 2;"></i>
-                        </div>
-                    </div>
-                    <div class="bento-meta">
-                        <h3><i data-lucide="git-branch"></i> Open Source &amp; Cloud</h3>
-                        <p>Top 4% contributor in GSSoC 2026, Postman API Student Expert, and containerized deployments with Docker.</p>
-                    </div>
-                </div>
-
-                <!-- 4. API & Speed (2x1) -->
-                <div class="bento-card bento-span-2x1">
-                    <div class="bento-visual">
-                        <div class="bento-speed-metric">
-                            <div class="bento-speed-value">&lt; 100ms</div>
-                            <div class="bento-speed-bar">
-                                <div class="bento-speed-fill" id="bento-speed-fill"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bento-meta">
-                        <h3><i data-lucide="zap"></i> Fast APIs</h3>
-                        <p>Optimized Node.js, Express, and FastAPI endpoints.</p>
-                    </div>
-                </div>
-
-                <!-- 5. Security & Clean Code (3x1) -->
-                <div class="bento-card bento-span-3x1">
-                    <div class="bento-visual">
-                        <div class="bento-shields">
-                            <div class="bento-shield-box"><i data-lucide="shield-check"></i></div>
-                            <div class="bento-shield-box"><i data-lucide="lock"></i></div>
-                            <div class="bento-shield-box"><i data-lucide="check-circle-2"></i></div>
-                        </div>
-                    </div>
-                    <div class="bento-meta">
-                        <h3><i data-lucide="shield"></i> Production-Grade Foundations</h3>
-                        <p>Structured database design, RESTful validation, authentication flows, and maintainable architecture.</p>
-                    </div>
-                </div>
-
-                <!-- 6. Mobile & Cross-Device (3x1) -->
-                <div class="bento-card bento-span-3x1">
-                    <div class="bento-visual">
-                        <i data-lucide="smartphone" style="width: 46px; height: 46px; color: var(--cyan);"></i>
-                    </div>
-                    <div class="bento-meta">
-                        <h3><i data-lucide="monitor-smartphone"></i> Cross-Device Polish</h3>
-                        <p>Fluid typography, hardware-accelerated animations, and smooth scrolling across desktop and mobile.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Skills Section (Slideable, categorized from Resume, no horizontal scrollbar) -->
     <section class="skills" id="skills">
         <div class="container">
@@ -246,8 +139,8 @@
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-    <script src="js/skillData.js"></script>
-    <script src="js/skillsLoader.js"></script>
+    <script src="js/skillData.js" defer></script>
+    <script src="js/skillsLoader.js" defer></script>
     <script src="js/script.js" defer></script>
     <script src="js/animations.js" defer></script>
 </body>
