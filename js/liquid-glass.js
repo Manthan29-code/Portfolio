@@ -65,23 +65,145 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.appendChild(sweepEl);
     }
 
-    if (!prefersReducedMotion) {
-        document.body.classList.add('page-entering');
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                document.body.classList.remove('page-entering');
-            });
-        });
-    }
-
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) {
-            document.body.classList.remove('page-leaving', 'page-entering');
+            document.body.classList.remove('page-leaving');
             if (sweepEl) sweepEl.classList.remove('active');
             const activeLink = navMenu ? navMenu.querySelector('.nav-link.active') : null;
             if (activeLink) moveIndicatorTo(activeLink, true);
         }
     });
+
+    // Progressive Lazy Scroll Reveal & Chat-Style Token Streaming
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        // Split text nodes inside headings/paragraphs into streamable word tokens (preserves inner spans like .highlight)
+        function prepareStreamText(el, baseDelayMs = 0, stepMs = 26) {
+            if (!el || el.dataset.lgStreamPrepared) return 0;
+            el.dataset.lgStreamPrepared = '1';
+
+            let wordIndex = 0;
+            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+            const textNodes = [];
+            while (walker.nextNode()) {
+                if (walker.currentNode.nodeValue.trim().length > 0) {
+                    textNodes.push(walker.currentNode);
+                }
+            }
+
+            textNodes.forEach((textNode) => {
+                const parts = textNode.nodeValue.split(/(\s+)/);
+                const frag = document.createDocumentFragment();
+                parts.forEach((part) => {
+                    if (!part) return;
+                    if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(part));
+                    } else {
+                        const span = document.createElement('span');
+                        span.className = 'lg-stream-word';
+                        span.textContent = part;
+                        span.style.setProperty('--w-delay', `${baseDelayMs + wordIndex * stepMs}ms`);
+                        frag.appendChild(span);
+                        wordIndex++;
+                    }
+                });
+                textNode.parentNode.replaceChild(frag, textNode);
+            });
+
+            return wordIndex * stepMs;
+        }
+
+        // Stream Hero text immediately on load like a chat answer
+        const heroText = document.querySelector('.hero-text');
+        if (heroText) {
+            let offset = 40;
+            const heroNodes = heroText.querySelectorAll('h1, h2, p');
+            heroNodes.forEach((node) => {
+                const dur = prepareStreamText(node, offset, 28);
+                offset += Math.min(dur, 420);
+            });
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    heroNodes.forEach((node) => node.classList.add('lg-stream-active'));
+                });
+            });
+        }
+
+        const streamTextSelector = '.about-summary-text h2, .about-bio, .about-hero h1, .about-text h2, .about-text > p, .projects-hero h1, .projects-hero p, .contact-hero h1, .contact-hero p, .contact-info h2, .contact-info > p';
+        const streamObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('lg-stream-active');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(streamTextSelector).forEach((el) => {
+            prepareStreamText(el, 30, 22);
+            streamObserver.observe(el);
+        });
+
+        const revealSelector = [
+            '.about-summary-image',
+            '.about-actions',
+            '.skills-header',
+            '.skills-categories-container',
+            '.timeline h2',
+            '.highlight-item',
+            '.detail-item',
+            '.contact-item',
+            '.contact-form-container',
+            '.project-card',
+            '.skill-card',
+            '.timeline-item',
+            '.footer'
+        ].join(', ');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            let batchIndex = 0;
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const delay = Math.min(batchIndex, 6) * 65;
+                el.style.setProperty('--lg-delay', `${delay}ms`);
+                el.classList.add('lg-visible');
+                observer.unobserve(el);
+                batchIndex++;
+            });
+        }, {
+            threshold: 0.06,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        function observeRevealTargets(root = document) {
+            root.querySelectorAll(revealSelector).forEach((el) => {
+                if (el.dataset.lgObserved) return;
+                el.dataset.lgObserved = '1';
+                const rect = el.getBoundingClientRect();
+                el.classList.add('lg-reveal');
+                if (rect.top > window.innerHeight * 0.94) {
+                    revealObserver.observe(el);
+                } else {
+                    requestAnimationFrame(() => el.classList.add('lg-visible'));
+                }
+            });
+        }
+
+        observeRevealTargets();
+
+        const mutationObserver = new MutationObserver((mutations) => {
+            mutations.forEach((m) => {
+                m.addedNodes.forEach((node) => {
+                    if (node.nodeType !== 1) return;
+                    if (node.matches && node.matches(revealSelector)) {
+                        observeRevealTargets(node.parentElement || document);
+                    } else if (node.querySelectorAll) {
+                        observeRevealTargets(node);
+                    }
+                });
+            });
+        });
+        mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
 
     document.querySelectorAll('.nav-link, .nav-logo a').forEach((link) => {
         link.addEventListener('click', (e) => {

@@ -75,17 +75,50 @@ body > footer {
     transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
 }
 
-body.page-entering > section,
-body.page-entering > footer {
-    opacity: 0;
-    transform: translateX(24px);
-}
-
 body.page-leaving > section,
 body.page-leaving > footer {
     opacity: 0;
-    transform: translateX(-24px);
+    transform: translateX(-20px);
     pointer-events: none;
+}
+
+/* Progressive Lazy Section & Card Reveal (Chat-Stream Blur-to-Sharp Entrance) */
+.lg-reveal {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(10px);
+    transition:
+        opacity 0.45s var(--ease-out),
+        filter 0.45s var(--ease-out),
+        transform 0.45s var(--ease-out);
+    transition-delay: var(--lg-delay, 0ms);
+    will-change: opacity, filter, transform;
+}
+
+.lg-reveal.lg-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* Chat-App Word-by-Word Token Streaming (Zero Layout Shift) */
+.lg-stream-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(3px);
+    transition:
+        opacity 0.28s var(--ease-out),
+        filter 0.28s var(--ease-out),
+        transform 0.28s var(--ease-out);
+    transition-delay: var(--w-delay, 0ms);
+}
+
+.lg-stream-active .lg-stream-word {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
 }
 
 :focus-visible {
@@ -698,8 +731,13 @@ body.page-leaving > footer {
     .lg-page-sweep {
         display: none;
     }
-    body.page-entering > section,
-    body.page-entering > footer,
+    .lg-reveal,
+    .lg-stream-word {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
     body.page-leaving > section,
     body.page-leaving > footer {
         opacity: 1;
