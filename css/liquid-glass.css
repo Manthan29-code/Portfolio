@@ -7,31 +7,35 @@
    ========================================================================== */
 
 :root {
-    /* Dark Ink-Slate Neutral Ramp */
-    --bg-primary: #070b0a;
-    --bg-secondary: #0c1210;
-    --bg-card: #121917;
-    --bg-raised: #19221f;
-    --border-hairline: rgba(238, 242, 240, 0.09);
-    --border-strong: rgba(238, 242, 240, 0.18);
+    /* Deep Obsidian / Zinc Dark Neutral Ramp */
+    --bg-primary: #09090B;
+    --bg-secondary: #050706;
+    --bg-card: rgba(255, 255, 255, 0.02);
+    --bg-raised: rgba(255, 255, 255, 0.035);
+    --border-hairline: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(16, 185, 129, 0.35);
 
     /* Text Roles (WCAG AA on dark surfaces) */
-    --text-main: #eef2f0;
-    --text-secondary: #a4b0ab;
-    --text-muted: #7b8782;
+    --text-main: #F8FAFC;
+    --text-secondary: #A1A1AA;
+    --text-muted: #71717A;
 
-    /* Brand Accent & Liquid Glass Tokens */
-    --accent: #00d2a8;
+    /* Emerald & Teal Accents + Clear Unblurred Glass Tokens */
+    --accent: #10B981;
+    --accent-dark: #059669;
+    --accent-teal: #14B8A6;
     --accent-text: #041612;
-    --glass-tint: rgba(0, 210, 168, 0.22);
-    --glass-tint-strong: rgba(0, 210, 168, 0.88);
-    --glass-surface: rgba(255, 255, 255, 0.07);
-    --glass-surface-hover: rgba(255, 255, 255, 0.13);
-    --glass-rim-top: rgba(255, 255, 255, 0.28);
-    --glass-rim-bottom: rgba(255, 255, 255, 0.06);
-    --glass-rim-edge: rgba(255, 255, 255, 0.15);
-    --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 var(--glass-rim-top), inset 0 -1px 0 var(--glass-rim-bottom);
-    --glass-shadow-tinted: 0 10px 28px rgba(0, 210, 168, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.44), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+    --glass-tint: rgba(16, 185, 129, 0.18);
+    --glass-tint-strong: rgba(16, 185, 129, 0.9);
+    --glass-surface: rgba(255, 255, 255, 0.03);
+    --glass-surface-hover: rgba(255, 255, 255, 0.06);
+    --glass-rim-top: rgba(255, 255, 255, 0.15);
+    --glass-rim-bottom: rgba(255, 255, 255, 0.05);
+    --glass-rim-edge: rgba(255, 255, 255, 0.12);
+    --glass-card-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    --glass-card-shadow-hover: inset 0 1px 0 0 rgba(16, 185, 129, 0.35), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    --glass-shadow-tinted: 0 10px 28px rgba(16, 185, 129, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
 
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -126,16 +130,18 @@ body.page-leaving > footer {
     outline-offset: 2px;
 }
 
-/* Give Clear Glass Something to Refract (Subtle Ambient Backdrop) */
+/* Top Navbar & Hero Ambient Emerald/Teal Radial Glows */
 .hero,
 .about-hero,
 .projects-hero,
 .contact-hero {
+    position: relative;
+    overflow: hidden;
     background-image:
-        radial-gradient(680px circle at 14% 22%, rgba(0, 210, 168, 0.14), transparent 62%),
-        radial-gradient(560px circle at 84% 68%, rgba(0, 172, 193, 0.13), transparent 60%) !important;
+        radial-gradient(760px circle at 22% 10%, rgba(16, 185, 129, 0.16) 0%, rgba(20, 184, 166, 0.06) 40%, transparent 70%),
+        radial-gradient(560px circle at 84% 68%, rgba(20, 184, 166, 0.12), transparent 62%) !important;
     background-color: var(--bg-primary) !important;
-    border-bottom: 1px solid var(--border-hairline);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .hero {
@@ -288,7 +294,6 @@ body.page-leaving > footer {
 .btn-secondary,
 .category-tab,
 .project-filter-btn,
-.slider-btn,
 .social-link {
     position: relative;
     overflow: hidden;
@@ -368,44 +373,206 @@ body.page-leaving > footer {
     transform: scale(0.98);
 }
 
-/* Plain Dark Sections & Panels (Glass on controls, plain panels) */
+/* Clear Unblurred Glass Cards + Section Ambient Glows */
 .about-summary,
 .skills,
 .timeline,
 .projects,
 .contact {
+    position: relative;
+    overflow: hidden;
     background-color: var(--bg-primary) !important;
     color: var(--text-main);
 }
 
+.about-summary .container,
+.skills .container,
+.projects .container,
+.timeline .container,
+.contact .container {
+    position: relative;
+    z-index: 10;
+}
+
+/* About Me: Left Illustration Container (Clear Unblurred Glass + Glow 1) */
+.about-summary-image,
+.about-image {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: var(--glass-card-shadow);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.about-summary-image::before,
+.about-image::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(20, 184, 166, 0.09) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about-summary-img,
+.about-profile-img {
+    position: relative;
+    z-index: 10;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    box-shadow: none !important;
+}
+
+/* About Me: Right 2x2 Info Card Grid & About Details (Glow 2) */
+.about-highlights-grid,
+.about-details {
+    position: relative;
+}
+
+.about-highlights-grid::before,
+.about-details::before {
+    content: '';
+    position: absolute;
+    width: 650px;
+    height: 420px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.19) 0%, rgba(20, 184, 166, 0.07) 50%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Timeline Section (About Page Ambient Glow) */
+.timeline::before {
+    content: '';
+    position: absolute;
+    width: 80%;
+    max-width: 920px;
+    height: 540px;
+    top: 22%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.14) 0%, rgba(20, 184, 166, 0.05) 50%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.timeline-container {
+    position: relative;
+    z-index: 10;
+}
+
+/* Contact Section (Contact Page Ambient Glows) */
+.contact::before {
+    content: '';
+    position: absolute;
+    width: 560px;
+    height: 460px;
+    top: 48%;
+    left: 24%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.15) 0%, rgba(20, 184, 166, 0.05) 50%, transparent 74%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.contact::after {
+    content: '';
+    position: absolute;
+    width: 560px;
+    height: 480px;
+    top: 50%;
+    right: 6%;
+    transform: translateY(-50%);
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.14) 0%, rgba(20, 184, 166, 0.05) 50%, transparent 74%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Skills & Technologies: Wide Ambient Glow Behind Carousel */
+.skills-slider-wrapper {
+    position: relative;
+}
+
+.skills-slider-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 80%;
+    max-width: 900px;
+    height: 360px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.2) 0%, rgba(20, 184, 166, 0.08) 48%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.skills-slider-track {
+    position: relative;
+    z-index: 10;
+}
+
+/* Projects Grid: Restrained Top-Center + Mid-Grid Ambient Glows */
+.projects::before {
+    content: '';
+    position: absolute;
+    width: 85%;
+    max-width: 1100px;
+    height: 600px;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at top center, rgba(16, 185, 129, 0.16) 0%, rgba(20, 184, 166, 0.06) 50%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.projects::after {
+    content: '';
+    position: absolute;
+    width: 80%;
+    max-width: 960px;
+    height: 460px;
+    top: 55%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(16, 185, 129, 0.09) 0%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+}
+
 .section-tag {
-    background: var(--glass-surface) !important;
-    border: 1px solid var(--glass-rim-edge) !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
     color: var(--accent) !important;
     border-radius: 999px !important;
-    backdrop-filter: blur(12px);
+    backdrop-filter: none !important;
 }
 
 .experience-badge {
-    background: rgba(14, 22, 20, 0.72) !important;
-    backdrop-filter: blur(18px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    z-index: 12;
+    background: rgba(9, 9, 11, 0.88) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 999px !important;
     color: var(--text-main) !important;
-    box-shadow: var(--glass-shadow) !important;
+    box-shadow: var(--glass-card-shadow) !important;
 }
 
 .experience-badge i {
     color: var(--accent) !important;
 }
 
-.about-summary-img,
-.about-profile-img {
-    border-color: var(--border-strong) !important;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45) !important;
-}
-
+/* Clear Unblurred Glass Cards (Strict: NO backdrop-filter on content cards) */
 .highlight-item,
 .skill-card,
 .project-card,
@@ -413,20 +580,31 @@ body.page-leaving > footer {
 .contact-form-container,
 .contact-item,
 .detail-item {
-    background: var(--bg-card) !important;
-    border: 1px solid var(--border-hairline) !important;
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
     border-radius: 16px !important;
     color: var(--text-main) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    box-shadow: var(--glass-card-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .highlight-item:hover,
-.skill-card:hover,
-.project-card:hover,
 .contact-item:hover,
 .detail-item:hover {
-    background: var(--bg-raised) !important;
-    border-color: var(--border-strong) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    transform: none !important;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
+    box-shadow: var(--glass-card-shadow-hover) !important;
     transform: none !important;
 }
 
@@ -536,24 +714,28 @@ body.page-leaving > footer {
     height: 40px;
     padding: 0 16px !important;
     border-radius: 999px !important;
-    background: var(--glass-surface) !important;
-    border: 1px solid var(--glass-rim-edge) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: var(--glass-card-shadow) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     color: var(--text-secondary) !important;
+    transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .category-tab:hover,
 .project-filter-btn:hover {
-    background: var(--glass-surface-hover) !important;
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(16, 185, 129, 0.35) !important;
     color: var(--text-main) !important;
 }
 
 .category-tab.active,
 .project-filter-btn.active {
-    background: linear-gradient(180deg, rgba(0, 210, 168, 0.26) 0%, rgba(0, 210, 168, 0.11) 100%) !important;
-    border-color: rgba(0, 210, 168, 0.44) !important;
-    color: #ffffff !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 18px rgba(0, 210, 168, 0.16) !important;
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-color: #10B981 !important;
+    color: #FFFFFF !important;
+    box-shadow: inset 0 1px 0 0 rgba(16, 185, 129, 0.35) !important;
 }
 
 .projects-search-input {
@@ -612,16 +794,23 @@ body.page-leaving > footer {
 }
 
 .slider-btn {
-    background: rgba(18, 26, 24, 0.68) !important;
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 20 !important;
+    background: rgba(18, 26, 24, 0.72) !important;
     color: var(--text-main) !important;
-    border: 1px solid rgba(255, 255, 255, 0.22) !important;
-    box-shadow: var(--glass-shadow) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: var(--glass-card-shadow) !important;
+    backdrop-filter: blur(14px) saturate(180%);
+    -webkit-backdrop-filter: blur(14px) saturate(180%);
 }
 
-.slider-btn:hover {
+.slider-btn:hover:not(.disabled) {
     background: var(--glass-tint-strong) !important;
     color: var(--accent-text) !important;
     border-color: rgba(255, 255, 255, 0.36) !important;
+    transform: translateY(-50%) !important;
 }
 
 /* Footer & Glass Social Links */
